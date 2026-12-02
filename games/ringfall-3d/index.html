@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#080e20" />
+  <title>Ringfall 3D — Ripple Games</title>
+  <meta name="description" content="Hold the ring against Unit-7 robots, Hornet drones and a piloted Atlas walker. Aim with your phone and feel every shot. A Ripple Gear haptic demo." />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="stylesheet" href="style.css?v=mx5o9c6w" />
+</head>
+<body>
+  <canvas id="game" aria-label="Ringfall 3D. Aim at the robots and fire."></canvas>
+  <div id="flash" class="flash"></div>
+  <div id="hurt" class="hurt"></div>
+  <div id="xhair" class="xhair x-rifle"><i></i><i></i><i></i><i></i></div>
+  <div id="hitm" class="hitm"></div>
+
+  <header class="hud">
+    <div class="row">
+      <a class="brand" href="https://ripple-gear-bpmolina-0b08.wix-site-host.com/" aria-label="Ripple Gear home"><img src="assets/logo.png" alt="" width="36" height="26" /><b>Ring<span>fall</span> 3D</b></a>
+      <div class="right">
+        <button id="soundBtn" class="icon" aria-label="Sound">🔊</button>
+        <div id="pad" class="pad" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="stats"><div><small>Score</small><b id="score">0</b></div><div><small>Wave</small><b id="wave">1</b></div><div><small>Time</small><b id="time">80</b></div></div>
+    <div class="shield"><div id="shieldFill"></div><span>Shield</span></div>
+    <div class="row small"><span id="aimMode">Aim: —</span><span id="chip">Buzz: …</span></div>
+    <div id="stream" class="stream"></div>
+    <button id="soloBtn" class="solo" hidden>Connect Solo <em>experimental</em></button>
+  </header>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <nav class="controls">
+    <div class="weapons">
+      <button class="wpn active" data-w="0"><b>1</b>RANGER</button>
+      <button class="wpn" data-w="1"><b>2</b>TWIN</button>
+      <button class="wpn" data-w="2"><b>3</b>.50</button>
+      <button class="wpn" data-w="3"><b>4</b>SHARD</button>
+    </div>
+    <div class="ammo"><span id="wName">Desert Ranger TAR</span><b id="ammo">30</b><small id="ammoMax">/ 30</small></div>
+    <button id="reloadBtn" class="round" aria-label="Reload">⟳</button>
+    <button id="fireBtn" class="fire" aria-label="Fire">FIRE</button>
+  </nav>
+
+  <!-- Mission briefing doubles as the loading screen -->
+  <div id="brief" class="overlay show">
+    <div class="card">
+      <div class="kicker">Ripple Games · Mission briefing</div>
+      <h1>Ring<span>fall</span> <em>3D</em></h1>
+      <p>Kessler Yard, dusk, under the shadow of the Ring. Unit-7 humanoids, Hornet octo-drones and an <b>Atlas walker</b> with a Unit-7 at the controls are closing on your position. Hold the teal ring for <b>80 seconds</b>.</p>
+      <ul class="how">
+        <li><b>Aim</b> — move your phone (or drag). Desktop: mouse, arrows.</li>
+        <li><b>Fire</b> — hold FIRE (Space / click). <b>1–4</b> switch guns, <b>⟳</b> / R reload.</li>
+        <li><b>Guns</b> — Desert Ranger rifle (light full-auto ticks) · Twin Barrel 12 (huge double punch) · Silver Fang .50 (one big hit) · Shard Launcher (homing pink shards; stick 6 for a supercombine burst).</li>
+      </ul>
+      <div class="load"><div id="loadBar"></div></div>
+      <div class="loadrow"><span id="loadLabel">Loading engine…</span><span id="loadPct">0%</span></div>
+      <button id="feelBtn" class="ghost">Feel it · test buzz</button>
+      <p class="muted small" id="feelNote">Buzz runs on Android Chrome. iPhone blocks web vibration, so you'll get flashes, shake and sound.</p>
+      <button id="startGyro" class="primary" disabled>Play · aim with your phone</button>
+      <button id="startTouch" class="ghost" disabled>Play · drag to aim</button>
+    </div>
+  </div>
+
+  <div id="endOverlay" class="overlay">
+    <div class="card">
+      <div class="kicker" id="endKicker">Round over</div>
+      <h2 id="endTitle">Ring held.</h2>
+      <div class="results"><div><small>Score</small><b id="rScore">0</b></div><div><small>Kills</small><b id="rKills">0</b></div><div><small>Accuracy</small><b id="rAcc">0%</b></div><div><small>Wave</small><b id="rWave">1</b></div></div>
+      <p id="rBest" class="muted"></p>
+      <div class="btnrow"><a class="ghost" href="https://ripple-gear-bpmolina-0b08.wix-site-host.com/">Ripple Gear</a><button id="againBtn" class="primary">Play again</button></div>
+    </div>
+  </div>
+
+  <script src="haptics.js?v=mx5o9c6w"></script>
+  <script>
+  (function () {
+    var T0 = performance.now(), bar = document.getElementById('loadBar'), pct = document.getElementById('loadPct'), lbl = document.getElementById('loadLabel');
+    function show(p, l) { p = Math.max(0, Math.min(1, p)); bar.style.width = (p * 100).toFixed(1) + '%'; pct.textContent = Math.round(p * 100) + '%'; if (l) lbl.textContent = l; }
+    window.__r3dLoad = { t0: T0 };
+    window.__r3dProgress = function (p, l) {
+      show(p, l);
+      if (p >= 1) { window.__r3dLoad.readyMs = Math.round(performance.now() - T0); lbl.textContent = 'Ready — first wave loaded'; document.getElementById('startGyro').disabled = false; document.getElementById('startTouch').disabled = false; }
+    };
+    // haptic test, usable while the engine streams in
+    RippleHaptics.define('feel', { priority: 7, code: 61, pattern: [16, 90, 16, 90, 16, 160, 150, 45, 170, 250, 190] });
+    document.getElementById('feelBtn').addEventListener('click', function (e) {
+      RippleHaptics.play('feel', 1, { force: true }); var b = e.currentTarget; b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
+      document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake');
+      document.getElementById('feelNote').textContent = RippleHaptics.mode() === 'none' ? 'No web vibration on this browser — in-game you get flashes, shake and sound.' : 'Felt that? Every gun has its own pattern.';
+    });
+    // stream the engine bundle with a real byte-level progress bar
+    var EXPECT = 601851;
+    fetch('game.js?v=mx5o9c6w').then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var total = +res.headers.get('content-length') || EXPECT, got = 0, chunks = [];
+      if (!res.body) return res.text();
+      var reader = res.body.getReader();
+      function pump() { return reader.read().then(function (r) { if (r.done) return; chunks.push(r.value); got += r.value.length; show(0.85 * Math.min(1, got / total), 'Loading engine + arena ' + (got / 1048576).toFixed(1) + ' MB'); return pump(); }); }
+      return pump().then(function () { return new Blob(chunks, { type: 'text/javascript' }); });
+    }).then(function (data) {
+      window.__r3dLoad.fetchMs = Math.round(performance.now() - T0);
+      show(0.88, 'Building Kessler Yard…');
+      var s = document.createElement('script'); s.src = URL.createObjectURL(typeof data === 'string' ? new Blob([data], { type: 'text/javascript' }) : data);
+      s.onerror = function () { lbl.textContent = 'Could not start the engine. Reload to try again.'; };
+      document.body.appendChild(s);
+    }).catch(function (e) { lbl.textContent = 'Load failed (' + e.message + '). Check your connection and reload.'; });
+    function go(mode) {
+      return function () {
+        var p = mode === 'gyro' ? window.R3D.enableGyro() : Promise.resolve(false); // iOS motion permission must come from this tap
+        p.then(function () { window.R3D.begin(mode); });
+      };
+    }
+    document.getElementById('startGyro').addEventListener('click', go('gyro'));
+    document.getElementById('startTouch').addEventListener('click', go('touch'));
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', function () { navigator.serviceWorker.register('sw.js?v=mx5o9c6w').catch(function () {}); });
+  })();
+  </script>
+</body>
+</html>

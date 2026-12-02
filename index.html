@@ -1,39 +1,20 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parkside</title><meta name="theme-color" content="#0b0d12">
+<title>Parkside</title><meta name="theme-color" content="#07080c">
 <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
 </head><body>
-<header>
-  <div class="brand"><span class="logo">▶</span><span id="appName">Parkside</span></div>
-  <div class="clock" id="clock"></div>
-  <div class="actions">
-    <button id="editBtn" class="ghost">Edit</button>
-    <button id="addBtn" class="ghost">＋ Add site</button>
-    <button id="tourBtn" class="ghost">? Tour</button>
-  </div>
-</header>
-<main>
-  <section class="yt-helper" id="ytHelper">
-    <div><h2>YouTube fullscreen</h2><p>Opens YouTube so it fills the whole screen. Paste a link or just tap Go.</p></div>
-    <form id="ytForm"><input id="ytInput" placeholder="youtube.com/watch?v=… (optional)"><button class="primary">Go fullscreen</button></form>
-  </section>
-  <h3 class="section-title">My projects</h3>
-  <div class="projects" id="projGrid"></div>
-  <h3 class="section-title">Favorites</h3>
-  <div class="grid" id="favGrid"></div>
-  <h3 class="section-title">All apps</h3>
-  <div class="grid" id="allGrid"></div>
-  <p class="foot">For use while parked or by passengers. Parkside just opens the official sites; it doesn't host or stream any video.</p>
-</main>
-
-<dialog id="addDlg"><form method="dialog" id="addForm">
-  <h2>Add a site</h2>
-  <label>Name<input id="addName" required maxlength="20"></label>
-  <label>Web address<input id="addUrl" required placeholder="https://"></label>
-  <menu><button value="cancel" class="ghost" formnovalidate>Cancel</button><button value="ok" class="primary">Add</button></menu>
-</form></dialog>
-
+<div class="hub">
+  <header>
+    <div class="brand"><span class="logo">▶</span><span id="appName">Parkside</span></div>
+    <a class="pod" id="podBtn" href="#">🎧 Podcasts</a>
+    <div class="clock" id="clock"></div>
+    <button class="ghost" id="tourBtn" aria-label="Tour">?</button>
+  </header>
+  <section class="row stream" id="streamRow"></section>
+  <section class="row projects" id="projRow"></section>
+  <section class="row games" id="gameRow"></section>
+</div>
 <div id="tour" class="tour hidden"><div class="card" id="tourCard"></div></div>
 <script src="app.js"></script>
 </body></html>

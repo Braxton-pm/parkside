@@ -1,0 +1,41 @@
+{
+  "voice": "am_onyx",
+  "speed": 0.92,
+  "lang": "en-us",
+  "bitrate": "48k",
+  "game": "Apex Run",
+  "lines": [
+    {
+      "id": "01-radio",
+      "text": "Vesper Station, this is Ridge. The path runs itself. You're last out. Stay ahead of the Apex."
+    },
+    {
+      "id": "02-ripple",
+      "text": "This is a Ripple Gear demo. Feel the threat in your hands: footsteps closing in, thunder, a tick in the puddles. That's the Ripple Solo."
+    },
+    {
+      "id": "03-jump",
+      "text": "Log ahead. Jump it. Tap, swipe up, or press space."
+    },
+    {
+      "id": "04-slide",
+      "text": "Pipe ahead. Swipe down, or press down, and slide."
+    },
+    {
+      "id": "05-burst",
+      "text": "Now burst. Swipe right, tap Burst, or hold Shift."
+    },
+    {
+      "id": "06-thunder",
+      "text": "Feel that? That's the Ripple."
+    },
+    {
+      "id": "07-apex",
+      "text": "It's here. Don't look back."
+    },
+    {
+      "id": "08-lane",
+      "text": "The path has three lanes. Swipe left or right, or use the arrows, and change lanes."
+    }
+  ]
+}

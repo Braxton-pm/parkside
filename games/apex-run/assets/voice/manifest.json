@@ -1,0 +1,75 @@
+{
+  "engine": "kokoro-onnx",
+  "model": "kokoro-v1.0",
+  "voice": "am_onyx",
+  "speed": 0.92,
+  "lang": "en-us",
+  "bitrate": "48k",
+  "license": "Apache-2.0",
+  "credit": "Kokoro TTS (hexgrad/Kokoro-82M), Apache 2.0 \u2014 https://github.com/hexgrad/kokoro",
+  "formats": [
+    "ogg (opus, preferred)",
+    "mp3 (Safari / iPhone fallback)"
+  ],
+  "sampleRate": 24000,
+  "lines": [
+    {
+      "id": "01-radio",
+      "text": "Vesper Station, this is Ridge. The path runs itself. You're last out. Stay ahead of the Apex.",
+      "duration": 6.037,
+      "oggBytes": 35304,
+      "mp3Bytes": 29876
+    },
+    {
+      "id": "02-ripple",
+      "text": "This is a Ripple Gear demo. Feel the threat in your hands: footsteps closing in, thunder, a tick in the puddles. That's the Ripple Solo.",
+      "duration": 7.723,
+      "oggBytes": 45075,
+      "mp3Bytes": 38156
+    },
+    {
+      "id": "03-jump",
+      "text": "Log ahead. Jump it. Tap, swipe up, or press space.",
+      "duration": 3.819,
+      "oggBytes": 22004,
+      "mp3Bytes": 17276
+    },
+    {
+      "id": "04-slide",
+      "text": "Pipe ahead. Swipe down, or press down, and slide.",
+      "duration": 3.563,
+      "oggBytes": 20591,
+      "mp3Bytes": 15836
+    },
+    {
+      "id": "05-burst",
+      "text": "Now burst. Swipe right, tap Burst, or hold Shift.",
+      "duration": 3.691,
+      "oggBytes": 21395,
+      "mp3Bytes": 17492
+    },
+    {
+      "id": "06-thunder",
+      "text": "Feel that? That's the Ripple.",
+      "duration": 2.219,
+      "oggBytes": 12715,
+      "mp3Bytes": 10244
+    },
+    {
+      "id": "07-apex",
+      "text": "It's here. Don't look back.",
+      "duration": 1.877,
+      "oggBytes": 10865,
+      "mp3Bytes": 8708
+    },
+    {
+      "id": "08-lane",
+      "text": "The path has three lanes. Swipe left or right, or use the arrows, and change lanes.",
+      "duration": 5.376,
+      "oggBytes": 31429,
+      "mp3Bytes": 25628
+    }
+  ],
+  "oggTotalBytes": 199378,
+  "mp3TotalBytes": 163216
+}

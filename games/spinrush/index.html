@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#071018" />
+  <title>Spinrush — Ripple Games</title>
+  <meta name="description" content="Dash tears through the checkered isles of Flux Coast. Grab gold Sparks, smash Scrapbits with a spin-dash, and feel every launch. A Ripple Gear haptic demo." />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="stylesheet" href="style.css?v=mx5o9au3" />
+</head>
+<body>
+  <canvas id="game" aria-label="Spinrush"></canvas>
+  <div id="flash" class="flash"></div>
+  <div id="hurt" class="hurt"></div>
+  <div id="vignette" class="vignette" aria-hidden="true"></div>
+  <header class="hud">
+    <div class="row">
+      <a class="brand" href="https://ripple-gear-bpmolina-0b08.wix-site-host.com/" aria-label="Ripple Gear home"><img src="assets/logo.png" alt="" width="36" height="26" /><b>Spin<span>rush</span></b></a>
+      <div class="right">
+        <button id="soundBtn" class="icon" aria-label="Sound">🔊</button>
+        <div id="pad" class="pad" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><small>Distance</small><b id="dist">0</b></div>
+      <div><small>Sparks</small><b id="sparks">0</b></div>
+      <div><small>Score</small><b id="score">0</b></div>
+    </div>
+    <div class="row small"><span id="hint">Swipe or use the arrows</span><span id="chip">Buzz: …</span></div>
+    <button id="soloBtn" class="solo" hidden>Connect Solo <em>experimental</em></button>
+  </header>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="cue" class="cue" aria-hidden="true"><span id="cueArrow">➔</span></div>
+  <div id="brief" class="overlay show">
+    <div class="card">
+      <div class="kicker">Ripple Games · Flux Coast</div>
+      <h1>Spin<span>rush</span></h1>
+      <p><b>Dash</b> is a deep electric-blue speedster tearing through the checkered isles of Flux Coast. Grab every gold <b>Spark</b>, smash Scrapbits with a spin-dash, and lean into the corners. One hit with no Sparks left and the run is over.</p>
+      <ul class="how">
+        <li><b>Move</b> — swipe or ← → to change lanes. At a cliff corner, swipe the way the arrow points or you’ll fly off the edge.</li>
+        <li><b>Jump</b> — swipe up or ↑ / Space to clear spikes.</li>
+        <li><b>Spin-dash</b> — swipe down or ↓ to curl into a ball and smash Scrapbits.</li>
+      </ul>
+      <div class="load"><div id="loadBar"></div></div>
+      <div class="loadrow"><span id="loadLabel">Loading engine…</span><span id="loadPct">0%</span></div>
+      <p class="muted small" id="feelNote">Buzz runs on Android Chrome. iPhone blocks web vibration, so you'll get flashes, shake and sound.</p>
+      <button id="startBtn" class="primary" disabled>Rush</button>
+    </div>
+  </div>
+  <div id="endOverlay" class="overlay">
+    <div class="card">
+      <div class="kicker" id="endKicker">Run over</div>
+      <h2 id="endTitle">Wiped out.</h2>
+      <div class="results">
+        <div><small>Distance</small><b id="rDist">0</b></div>
+        <div><small>Sparks</small><b id="rSparks">0</b></div>
+        <div><small>Smashed</small><b id="rSmashed">0</b></div>
+        <div><small>Score</small><b id="rScore">0</b></div>
+      </div>
+      <p id="rNote" class="muted"></p>
+      <div class="btnrow"><a class="ghost" href="https://ripple-gear-bpmolina-0b08.wix-site-host.com/">Ripple Gear</a><button id="againBtn" class="primary">Rush again</button></div>
+    </div>
+  </div>
+  <script src="haptics.js?v=mx5o9au3"></script>
+  <script>
+  (function () {
+    var T0 = performance.now(), bar = document.getElementById('loadBar'), pct = document.getElementById('loadPct'), lbl = document.getElementById('loadLabel');
+    function show(p, l) { p = Math.max(0, Math.min(1, p)); bar.style.width = (p * 100).toFixed(1) + '%'; pct.textContent = Math.round(p * 100) + '%'; if (l) lbl.textContent = l; }
+    window.__srLoad = { t0: T0 };
+    window.__srProgress = function (p, l) { show(p, l); if (p >= 1) { window.__srLoad.readyMs = Math.round(performance.now() - T0); lbl.textContent = 'Ready — Flux Coast is waiting'; document.getElementById('startBtn').disabled = false; } };
+    var EXPECT = 599045;
+    fetch('game.js?v=mx5o9au3').then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var total = +res.headers.get('content-length') || EXPECT, got = 0, chunks = [];
+      if (!res.body) return res.text();
+      var reader = res.body.getReader();
+      function pump() { return reader.read().then(function (r) { if (r.done) return; chunks.push(r.value); got += r.value.length; show(0.85 * Math.min(1, got / total), 'Loading engine + coast ' + (got / 1048576).toFixed(1) + ' MB'); return pump(); }); }
+      return pump().then(function () { return new Blob(chunks, { type: 'text/javascript' }); });
+    }).then(function (data) {
+      window.__srLoad.fetchMs = Math.round(performance.now() - T0); show(0.88, 'Laying the checkered hills…');
+      var s = document.createElement('script'); s.src = URL.createObjectURL(typeof data === 'string' ? new Blob([data], { type: 'text/javascript' }) : data);
+      s.onerror = function () { lbl.textContent = 'Could not start the engine. Reload to try again.'; };
+      document.body.appendChild(s);
+    }).catch(function (e) { lbl.textContent = 'Load failed (' + e.message + '). Check your connection and reload.'; });
+    document.getElementById('startBtn').addEventListener('click', function () { window.SR.begin(); });
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', function () { navigator.serviceWorker.register('spinrush-sw.js?v=mx5o9au3').catch(function () {}); });
+  })();
+  </script>
+</body>
+</html>
