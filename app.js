@@ -7,10 +7,17 @@ const DEFAULT_APPS=[
  ['Paramount+','https://www.paramountplus.com','#0064ff'],['Twitch','https://www.twitch.tv','#9146ff'],
  ['Spotify','https://open.spotify.com','#1db954'],['Pluto TV','https://pluto.tv','#2b2b2b'],
  ['Tubi','https://tubitv.com','#7408ff'],['TikTok','https://www.tiktok.com','#111'],
- ['YouTube Music','https://music.youtube.com','#cc0000'],['Apple TV+','https://tv.apple.com','#333']
+ ['YT Podcasts','https://www.youtube.com/podcasts','#ff3d00'],['YouTube Music','https://music.youtube.com','#cc0000'],['Apple TV+','https://tv.apple.com','#333']
 ].map(([name,url,color])=>({id:name.toLowerCase().replace(/\W/g,''),name,url,color}));
+const PROJECTS=[
+ {name:'Foodie',tag:'Swipe, discover and plan food spots',img:'img/foodie.jpg',site:'https://foodie-fvvd.onrender.com',grok:'Continue working on my Foodie app'},
+ {name:'Ripple Gear',tag:'Snap-on haptic puck that turns sound into touch',img:'img/ripple.jpg',site:'https://ripple-gear-bpmolina-0b08.wix-site-host.com',grok:'Continue working on Ripple Gear'},
+ {name:'Grok',tag:'Ask, create, and build anything',img:'img/grok.jpg',site:'https://grok.com',grok:'Pick up where I left off'}
+];
+const grokUrl=q=>'https://grok.com/?q='+encodeURIComponent(q);
 const KEY='parkside.v1';
 let state=JSON.parse(localStorage.getItem(KEY)||'null')||{apps:DEFAULT_APPS,favs:['youtube','netflix','instagram'],toured:false,safety:false};
+if(!state.apps.some(a=>a.id==='ytpodcasts')){state.apps.splice(1,0,DEFAULT_APPS.find(a=>a.id==='ytpodcasts'))}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
 const $=s=>document.querySelector(s);
 document.title=APP_NAME;$('#appName').textContent=APP_NAME;
@@ -35,7 +42,8 @@ function tile(app){
       else{const i=state.apps.findIndex(x=>x.id===app.id),j=i+ +b.dataset.m;if(j>=0&&j<state.apps.length){[state.apps[i],state.apps[j]]=[state.apps[j],state.apps[i]]}}}
     save();render()};
   return a}
-function render(){
+function renderProjects(){$('#projGrid').innerHTML=PROJECTS.map(p=>`<div class="proj"><img src="${p.img}" alt="${p.name} screenshot"><div class="body"><h4>${p.name}</h4><p>${p.tag}</p><div class="links"><a class="go" href="${grokUrl(p.grok)}">Continue in Grok</a><a href="${p.site}">Open site</a></div></div></div>`).join('')}
+function render(){renderProjects();
   const fg=$('#favGrid'),ag=$('#allGrid');fg.innerHTML='';ag.innerHTML='';
   const favApps=state.favs.map(id=>state.apps.find(a=>a.id===id)).filter(Boolean);
   favApps.length?favApps.forEach(a=>fg.append(tile(a))):fg.innerHTML='<div class="empty">Tap ☆ on any app to pin it here.</div>';
